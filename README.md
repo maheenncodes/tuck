@@ -54,7 +54,7 @@ Run these from inside the project folder, for example after `cd ~/tuck`.
 
 | Command | What it does |
 |---|---|
-| `./scripts/build-app.sh` | Builds `build/Tuck.app` without opening it |
+| `./scripts/build-app.sh` | Builds `.build/Tuck.app` without opening it |
 | `./scripts/test.sh` | Runs the tests. Nothing appears on screen. |
 | `swift run Pictures pictures` | Redraws every screen in `pictures/`, without opening a window |
 | `swift format -i -r Sources Tests` | Formats the code |

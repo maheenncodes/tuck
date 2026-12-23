@@ -1,9 +1,10 @@
 #!/bin/zsh
-# Builds "Tuck.app" into app/build. Does not open, install or change anything else.
+# Builds .build/Tuck.app. Does not open, install or change anything else.
+# The folder is hidden so that Spotlight does not list this copy next to the installed one.
 set -e
 cd "${0:A:h}/.."
 nice -n 15 swift build -c release --product Tuck
-app="build/Tuck.app"
+app=".build/Tuck.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS"
 cp "$(swift build -c release --show-bin-path)/Tuck" "$app/Contents/MacOS/Tuck"

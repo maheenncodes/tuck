@@ -2,8 +2,9 @@
 # Builds Tuck, puts it in Applications and opens it. Closes Tuck first if it is open.
 set -e
 cd "${0:A:h}/.."
+echo "Building Tuck. The first time takes about a minute."
 ./scripts/build-app.sh
-new=build/Tuck.app
+new=.build/Tuck.app
 installed=/Applications/Tuck.app
 
 signature() { codesign -dvvv "$1" 2>&1 | grep '^CDHash=' || true }
