@@ -16,15 +16,41 @@ Pasting in one step needs Accessibility permission, because macOS requires it be
 
 ## Install
 
-Needs macOS 14 or later and Apple's command line tools (`xcode-select --install`). Full Xcode is not needed.
+You need macOS 14 or later. Run these in Terminal, in order.
+
+1. Install Apple's command line tools, if you don't have them. Full Xcode is not needed.
+
+   ```bash
+   xcode-select --install
+   ```
+
+2. Download the code into a `tuck` folder in your home folder. While this repository is private, this needs the [GitHub CLI](https://cli.github.com), signed in to an account that can see it.
+
+   ```bash
+   gh repo clone maheenncodes/tuck ~/tuck
+   ```
+
+3. Build Tuck and put it in Applications.
+
+   ```bash
+   ~/tuck/scripts/install.sh
+   ```
+
+Tuck opens when this finishes. Look for its icon in the menu bar, near the Wi-Fi icon. From then on, open it from Applications or Spotlight like any other app.
+
+If you downloaded the code to a different folder, use that folder instead of `~/tuck`.
+
+### Update
 
 ```bash
-./scripts/install.sh
+cd ~/tuck && git pull && ./scripts/install.sh
 ```
 
-This closes Tuck if it is open, builds it, copies it to Applications and opens it. The app is signed for your own Mac only, so macOS asks for the Accessibility permission again after an update.
+Your saved strings stay. Tuck is signed for your own Mac only, so after an update that changes the app you need to turn on one-step pasting again in its Settings.
 
 ## Work on it
+
+Run these from inside the project folder, for example after `cd ~/tuck`.
 
 | Command | What it does |
 |---|---|
