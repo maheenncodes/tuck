@@ -1,0 +1,5 @@
+.build/
+build/
+.DS_Store
+# First draft of a larger version, kept on this Mac only.
+later/
