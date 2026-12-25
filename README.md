@@ -2,7 +2,7 @@
 
 Keep the text you paste all the time in your Mac's menu bar: links, commands and anything else. Save it once, then paste it into any app in about two seconds.
 
-![Tuck's list of saved items](pictures/list-light.png)
+![Demo: instead of digging through notes for a command, Tuck saves it with ⌘⇧S and pastes it into Terminal with ⌘⇧V](pictures/demo.gif)
 
 ## How to use it
 
@@ -27,7 +27,7 @@ What happens next depends on **one-step pasting**, which you can turn on or off:
 | **On** | Tuck pastes it for you, then puts back whatever you had copied before. |
 | **Off** | Tuck copies it, and you press **⌘V** to paste. |
 
-It needs a macOS permission, because macOS asks before any app can press keys for you. The macOS warning sounds broad, but Tuck only uses the permission to press ⌘V and to open next to your cursor. Tuck shows you the steps in its Settings.
+It needs a macOS permission, because macOS asks before any app can press keys for you. The macOS warning sounds broad, but Tuck only uses the permission to press ⌘V and to open next to your cursor. Tuck shows you the steps in its Settings. The steps for macOS 27 have not been tried on a real Mac yet.
 
 **Change or delete it**
 
@@ -93,19 +93,6 @@ Everything is on your Mac, and only there.
 - **Saved items:** `~/Library/Application Support/Tuck/saved-items.json`. Only your account can read it, and it never has the content of a private item.
 - **Private items:** their content is locked in `private-items.json`, in the same folder.
 - **Settings:** `~/Library/Preferences/io.github.maheenncodes.tuck.plist`.
-
-## Work on it
-
-Start with [what Tuck does](spec/README.md) and [how it is built](ARCHITECTURE.md).
-
-| Command | What it does |
-|---|---|
-| `./scripts/test.sh` | Runs the tests. Nothing appears on screen. |
-| `./scripts/build-app.sh` | Builds `.build/Tuck.app` for Apple silicon and Intel Macs, without opening it |
-| `swift run Pictures pictures` | Draws every screen into `pictures/`, without opening a window |
-| `swift format -i -r Sources Tests` | Formats the code |
-
-The steps for macOS 27 have not been tried on a real Mac yet.
 
 ## Licence
 
