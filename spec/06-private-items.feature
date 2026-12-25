@@ -127,11 +127,21 @@ Feature: Private items
     When I rename a private item or type a new one over it
     Then I am not asked, because its content is not read
 
+  Scenario: Turning Touch ID on works at once
+    When I turn on "Ask before using private items"
+    Then the switch is on straight away, without asking who I am
+
   Scenario: Only I can turn Touch ID off
     Given I turned on "Ask before using private items"
     When someone turns it off
     Then they are asked for Touch ID or the Mac password first
     And without it the setting stays on
+
+  @manual
+  Scenario: I can carry on after Touch ID
+    Given I was asked for Touch ID in Settings or while editing
+    When the Touch ID box closes
+    Then the window I was in has the keyboard again
 
   @manual
   Scenario: Touch ID works with the real sensor

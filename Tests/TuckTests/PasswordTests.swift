@@ -203,14 +203,20 @@ import TuckMac
         #expect(lab.questions.isEmpty && lab.secrets.secrets[password.id] == "new")
     }
 
+    @Test("Turning Touch ID on works at once")
+    func turningOn() {
+        let lab = Lab()
+        lab.lock.flip()
+        #expect(lab.settings.asksBeforePasswords && lab.questions.isEmpty)
+    }
+
     @Test("Only I can turn Touch ID off")
     func turningOff() {
         let lab = Lab()
-        lab.lock.flip()
-        #expect(lab.settings.asksBeforePasswords)
+        lab.settings.asksBeforePasswords = true
         lab.isTheUser = false
         lab.lock.flip()
-        #expect(lab.settings.asksBeforePasswords && lab.questions.count == 2)
+        #expect(lab.settings.asksBeforePasswords && lab.questions.count == 1)
         lab.isTheUser = true
         lab.lock.flip()
         #expect(!lab.settings.asksBeforePasswords)

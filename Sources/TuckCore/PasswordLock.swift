@@ -17,11 +17,14 @@ public final class PasswordLock {
         if settings.asksBeforePasswords, item.type == .password { ask(reason, then) } else { then(true) }
     }
 
-    /// Asks in both directions: turning it on shows that it works, and nobody else can turn it off.
+    /// Turning it on needs no check. Turning it off does, so that nobody else can.
     public func flip() {
-        let turnsOn = !settings.asksBeforePasswords
-        ask(turnsOn ? "protect your private items" : "stop protecting your private items") { [settings] isUser in
-            if isUser { settings.asksBeforePasswords = turnsOn }
+        guard settings.asksBeforePasswords else {
+            settings.asksBeforePasswords = true
+            return
+        }
+        ask("stop protecting your private items") { [settings] isUser in
+            if isUser { settings.asksBeforePasswords = false }
         }
     }
 }
