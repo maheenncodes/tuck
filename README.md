@@ -96,4 +96,4 @@ Everything is on your Mac, and only there.
 
 ## Licence
 
-[MIT](LICENSE)
+Tuck is open source under the [MIT licence](LICENSE).
