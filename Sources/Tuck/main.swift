@@ -1,8 +1,8 @@
 import AppKit
-import TuckUI
+import TuckApp
 
 let app = NSApplication.shared
-let controller = AppController(outside: .real())
+let controller = TuckController()
 app.delegate = controller
-app.setActivationPolicy(.accessory)
+app.setActivationPolicy(.accessory)  // A menu bar icon, but none in the Dock.
 app.run()

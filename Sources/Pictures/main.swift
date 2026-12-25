@@ -1,11 +1,11 @@
 import Foundation
-// Draws every screen with made-up data to image files. Usage: Pictures FOLDER, or Pictures --icon FOLDER.iconset
-// No window is ever created and the app itself is not started, so nothing appears on screen.
-import TuckUI
+import TuckApp
 
-let args = CommandLine.arguments
-if args.count == 3, args[1] == "--icon" {
-    try Logo.saveIconSet(to: URL(fileURLWithPath: args[2]))
+// Usage: Pictures FOLDER, or Pictures --icon FOLDER.iconset
+// Opens no window and does not start the app.
+let arguments = CommandLine.arguments
+if arguments.count == 3, arguments[1] == "--icon" {
+    try Logo.saveIconSet(to: URL(fileURLWithPath: arguments[2]))
 } else {
-    try ScreenPictures.save(to: URL(fileURLWithPath: args.count > 1 ? args[1] : "pictures"))
+    try ScreenPictures.save(to: URL(fileURLWithPath: arguments.count > 1 ? arguments[1] : "pictures"))
 }

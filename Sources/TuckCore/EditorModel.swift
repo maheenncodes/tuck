@@ -1,128 +1,111 @@
 import Combine
 import Foundation
 
-/// "This is a password". It switches itself on when the name sounds secret, and off again if the
-/// name changes, but never argues with the user's own choice.
-public struct PasswordSwitch: Equatable {
-    public private(set) var isOn: Bool
-    /// The name turned it on, not the user.
-    public private(set) var auto = false
-    private var refused: Bool
-
-    public init(isOn: Bool = false, refused: Bool = false) {
-        self.isOn = isOn
-        self.refused = refused
-    }
-    public mutating func flip() {
-        refused = isOn
-        isOn.toggle()
-        auto = false
-    }
-    public mutating func nameChanged(_ name: String) {
-        let secret = Guess.soundsSecret(name)
-        if secret, !isOn, !refused {
-            isOn = true
-            auto = true
-        } else if !secret, auto {
-            isOn = false
-            auto = false
-        }
-    }
-}
-
-/// The one add/edit window without any drawing.
+/// Everything the add and edit window does, without any drawing. Nothing is stored before `save`.
 public final class EditorModel: ObservableObject {
     public enum Mode: Equatable {
-        case copied, add
-        case edit(SavedString)
+        case add
+        /// Adding what is on the clipboard.
+        case copied
+        case edit(SavedItem)
     }
 
-    public let mode: Mode
     @Published public var text: String { didSet { if text != oldValue { error = nil } } }
     @Published public var name: String {
         didSet {
             guard name != oldValue else { return }
             error = nil
-            let was = password.isOn
-            password.nameChanged(name)
-            if !was, password.isOn { isShown = false }
+            let wasOn = password.isOn
+            password.nameChanged(to: name)
+            if password.isOn, !wasOn { isShown = false }
         }
     }
     @Published public private(set) var password: PasswordSwitch
+    /// The password can be read on screen.
     @Published public private(set) var isShown = false
+    /// A saved password that has not been read from the secret store.
+    @Published public private(set) var isSealed: Bool
     @Published public private(set) var error: String?
-    /// Editing a saved password whose content has not been read from the Keychain.
-    @Published public private(set) var isSealed = false
-    private let library: StringLibrary
 
-    public init(mode: Mode, text: String = "", name: String = "", asPassword: Bool = false, library: StringLibrary) {
-        self.mode = mode
+    /// The item being edited, or nil when adding.
+    public let editing: SavedItem?
+    public let heading: String
+    private let library: Library
+    private let lock: PasswordLock
+
+    public init(
+        _ mode: Mode, text: String = "", name: String = "", isPassword: Bool = false, library: Library,
+        lock: PasswordLock
+    ) {
         self.library = library
+        self.lock = lock
         if case .edit(let item) = mode {
+            let isPassword = item.type == .password
+            editing = item
+            heading = "Edit item"
             self.text = item.body ?? ""
             self.name = item.name
-            password = PasswordSwitch(isOn: item.type == .password, refused: item.type != .password)
-            isSealed = item.type == .password
+            password = PasswordSwitch(isOn: isPassword, userSaidNo: !isPassword)
+            isSealed = isPassword
         } else {
+            editing = nil
+            heading = mode == .copied ? "Save what you copied" : "Add an item"
             self.text = text
             self.name = name
-            password = PasswordSwitch(isOn: asPassword)
-            password.nameChanged(name)
-        }
-    }
-
-    public var editing: SavedString? {
-        if case .edit(let s) = mode { return s }
-        return nil
-    }
-    /// The icon and the stored type follow the switch, otherwise the text.
-    public var type: StringType { password.isOn ? .password : Guess.type(of: text) }
-    public var heading: String {
-        switch mode {
-        case .copied: return "Save what you copied"
-        case .add: return "Add a string"
-        case .edit: return "Edit string"
-        }
-    }
-
-    /// Reads the saved password if it has not been read yet. False if that failed.
-    private func unseal() -> Bool {
-        guard isSealed, let item = editing else { return true }
-        do {
-            // Text typed over a sealed password replaces it, so keep that.
-            if text.isEmpty { text = try library.text(of: item) }
+            password = PasswordSwitch(isOn: isPassword)
             isSealed = false
-            return true
-        } catch {
-            self.error = error.localizedDescription
-            return false
+            password.nameChanged(to: name)
         }
     }
 
-    public func toggleShown() { if isShown { isShown = false } else if unseal() { isShown = true } }
+    public var type: ItemType { password.isOn ? .password : Guess.type(of: text) }
+
+    public func toggleShown() {
+        if isShown { isShown = false } else { unseal { $0.isShown = true } }
+    }
 
     public func flipPassword() {
-        guard !password.isOn || unseal() else { return }
+        // Turning it off shows the content, so that has to be read first.
+        if password.isOn { unseal { $0.flip() } } else { flip() }
+    }
+    private func flip() {
         password.flip()
         isShown = false
     }
 
-    /// Stores the string and returns its id, or sets `error`. Nothing is stored before this.
-    public func save() -> UUID? {
-        let keepsSecret = isSealed && text.isEmpty
-        let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !keepsSecret, text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+    /// Reads the saved password if that is still needed, and then carries on.
+    private func unseal(then carryOn: @escaping (EditorModel) -> Void) {
+        // Anything typed replaces the saved password, so there is nothing to read.
+        guard isSealed, text.isEmpty, let editing else {
+            isSealed = false
+            return carryOn(self)
+        }
+        lock.unlock(editing, to: "show a private item") { [weak self] isAllowed in
+            guard let self, isAllowed else { return }
+            do {
+                text = try library.text(of: editing)
+                isSealed = false
+                carryOn(self)
+            } catch { self.error = error.localizedDescription }
+        }
+    }
+
+    /// Returns what was saved, or nil after setting `error`.
+    public func save() -> SavedItem.ID? {
+        let keepsPassword = isSealed && text.isEmpty
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !keepsPassword, text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             error = "Add the text you want to paste."
             return nil
         }
-        if cleanName.isEmpty {
+        if name.isEmpty {
             error = "Give it a name so you can find it later."
             return nil
         }
         do {
-            guard let item = editing else { return try library.add(name: cleanName, text: text, type: type).id }
-            try library.update(id: item.id, name: cleanName, text: keepsSecret ? nil : text, type: type)
-            return item.id
+            guard let editing else { return try library.add(name: name, text: text, type: type).id }
+            try library.update(id: editing.id, name: name, text: keepsPassword ? nil : text, type: type)
+            return editing.id
         } catch {
             self.error = error.localizedDescription
             return nil

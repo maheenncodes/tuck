@@ -1,29 +1,23 @@
 import Foundation
 
 public enum Search {
-    private static let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
-
-    private static func contains(_ text: String, _ query: String) -> Bool {
-        text.range(of: query, options: options) != nil
+    /// The items that match, best first. Passwords have no `body`, so they are found by name only.
+    public static func find(_ query: String, in items: [SavedItem]) -> [SavedItem] {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return items }
+        let ranked = items.compactMap { item in rank(item, query).map { (rank: $0, item: item) } }
+        // Going rank by rank keeps the saved order inside each one.
+        return (0...3).flatMap { rank in ranked.filter { $0.rank == rank }.map(\.item) }
     }
 
-    /// 0 name starts with it, 1 a later word starts with it, 2 elsewhere in the name, 3 content only.
-    static func rank(_ item: SavedString, _ query: String) -> Int {
-        if item.name.range(of: query, options: options.union(.anchored)) != nil { return 0 }
-        if contains(item.name, " " + query) { return 1 }
-        return contains(item.name, query) ? 2 : 3
+    /// 0 is best. Nil means no match.
+    private static func rank(_ item: SavedItem, _ query: String) -> Int? {
+        guard contains(item.name, query) else { return contains(item.body ?? "", query) ? 3 : nil }
+        if contains(item.name, query, at: .anchored) { return 0 }
+        return contains(item.name, " " + query) ? 1 : 2
     }
 
-    /// Finds by name or content. A password has no `body`, so it is found by name only.
-    public static func saved(_ items: [SavedString], query: String) -> [SavedString] {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return items }
-        return
-            items
-            .filter { contains($0.name, q) || contains($0.body ?? "", q) }
-            .enumerated()
-            .map { (rank($0.element, q), $0.offset, $0.element) }
-            .sorted { ($0.0, $0.1) < ($1.0, $1.1) }
-            .map(\.2)
+    private static func contains(_ text: String, _ query: String, at place: String.CompareOptions = []) -> Bool {
+        text.range(of: query, options: [.caseInsensitive, .diacriticInsensitive, place]) != nil
     }
 }

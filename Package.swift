@@ -6,15 +6,17 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [.executable(name: "Tuck", targets: ["Tuck"])],
     targets: [
-        // Rules and storage. No windows.
+        // The rules. No windows, no clipboard, no security chip.
         .target(name: "TuckCore"),
-        // Windows and views, plus the controller that joins them to TuckCore.
-        .target(name: "TuckUI", dependencies: ["TuckCore"]),
-        // The app itself: only starts TuckUI.
-        .executableTarget(name: "Tuck", dependencies: ["TuckUI"]),
-        // Draws every screen to image files. Creates no windows and shows nothing.
-        .executableTarget(name: "Pictures", dependencies: ["TuckUI", "TuckCore"]),
-        .testTarget(name: "TuckCoreTests", dependencies: ["TuckCore"]),
+        // Talks to macOS.
+        .target(name: "TuckMac", dependencies: ["TuckCore"]),
+        // The screens, and a controller for each journey.
+        .target(name: "TuckApp", dependencies: ["TuckCore", "TuckMac"]),
+        // Starts the app.
+        .executableTarget(name: "Tuck", dependencies: ["TuckApp"]),
+        // Draws every screen to image files. Shows nothing.
+        .executableTarget(name: "Pictures", dependencies: ["TuckApp"]),
+        .testTarget(name: "TuckTests", dependencies: ["TuckCore", "TuckMac"]),
     ],
     swiftLanguageModes: [.v5]
 )
