@@ -45,16 +45,19 @@ public enum ScreenPictures {
             s.mayPaste = allowed
             return s
         }
-        func settingsView(_ allowed: Bool, _ step: PasteSetup.Step = .copy, help: Bool = false) -> AnyView {
-            let setup = PasteSetup(step)
+        func settingsView(
+            _ allowed: Bool, _ step: PasteSetup.Step = .copy, help: Bool = false, guide: PasteGuide = .accessibility
+        ) -> AnyView {
+            let setup = PasteSetup(step, guide: guide)
             setup.showsHelp = help
             return AnyView(
                 SettingsView(
                     settings: settings, status: status(allowed), setup: setup, askToPaste: {}, openSystemSettings: {},
                     cancelPasting: {}, flipLogin: {}, recording: { _ in }))
         }
-        func welcome(_ allowed: Bool, _ step: PasteSetup.Step = .choose) -> AnyView {
-            let m = PasteSetup(step)
+        func welcome(_ allowed: Bool, _ step: PasteSetup.Step = .choose, guide: PasteGuide = .accessibility) -> AnyView
+        {
+            let m = PasteSetup(step, guide: guide)
             return AnyView(
                 WelcomeView(
                     model: m, settings: settings, status: status(allowed), allow: {}, openSystemSettings: {}, done: nil,
@@ -89,6 +92,10 @@ public enum ScreenPictures {
             ("18-settings-turn-on", settingsView(false, .choose)),
             ("19-settings-waiting", settingsView(false, .waiting)),
             ("20-settings-help", settingsView(false, .waiting, help: true)),
+            ("23-macos-27-waiting", welcome(false, .waiting, guide: .deviceControl)),
+            ("24-macos-27.3-welcome", welcome(false, guide: .protectionOverride)),
+            ("25-macos-27.3-waiting", welcome(false, .waiting, guide: .protectionOverride)),
+            ("26-macos-27.3-settings", settingsView(false, .waiting, help: true, guide: .protectionOverride)),
             ("16-welcome-on", welcome(true)),
             ("17-copy-only-hint", dropdown(full, paste: false)),
             (
@@ -96,6 +103,13 @@ public enum ScreenPictures {
                 AnyView(
                     Image(nsImage: Logo.menuBar).renderingMode(.template).foregroundStyle(.primary).padding(4)
                         .background(Color(nsColor: .windowBackgroundColor)))
+            ),
+            (
+                "22-saved",
+                dropdown(full) {
+                    $0.opened(pointer: .zero, select: full.items.last?.id)
+                    $0.savedID = full.items.last?.id
+                }
             ),
             (
                 "14-message",

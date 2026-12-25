@@ -32,15 +32,13 @@ struct WelcomeView: View {
                         "With it on, you choose a string and Tuck pastes it. With it off, Tuck only copies the string and you press ⌘V each time."
                     )
                     Text("What happens next").fontWeight(.medium).padding(.top, 14)
-                    detail(
-                        "macOS asks for your permission and takes you to System Settings, where you switch on Tuck. The steps stay on screen."
-                    )
+                    detail(model.guide.next + " " + PasteGuide.why)
                     buttons {
                         Button("Not now") { if let done { done() } else { model.step = .copy } }
                         Button("Continue", action: allow).buttonStyle(.borderedProminent)
                     }
                 case .waiting:
-                    title("Switch on Tuck")
+                    title(model.guide.title)
                     PasteSteps(setup: model, ask: allow, openSystemSettings: openSystemSettings).padding(.top, 8)
                 case .copy:
                     title("You’ll press ⌘V yourself")

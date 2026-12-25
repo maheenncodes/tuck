@@ -174,19 +174,10 @@ extension KeyPress {
         case kVK_Escape: key = .escape
         case kVK_Delete: key = .delete
         default:
-            // Digits by key position, because on some layouts the number row needs Shift.
-            let row = [
-                kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5, kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8,
-                kVK_ANSI_9,
-            ]
-            if flags.contains(.command), let i = row.firstIndex(of: Int(event.keyCode)) {
-                key = .character("\(i + 1)")
-            } else {
-                // With ⌘ held, layouts for other scripts give Latin letters.
-                let typed = event.characters(byApplyingModifiers: flags.contains(.command) ? .command : []) ?? ""
-                guard !typed.isEmpty else { return nil }
-                key = .character(typed.lowercased())
-            }
+            // With ⌘ held, layouts for other scripts give Latin letters.
+            let typed = event.characters(byApplyingModifiers: flags.contains(.command) ? .command : []) ?? ""
+            guard !typed.isEmpty else { return nil }
+            key = .character(typed.lowercased())
         }
         self.init(
             key, command: flags.contains(.command), shift: flags.contains(.shift), option: flags.contains(.option),

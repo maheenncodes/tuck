@@ -5,6 +5,11 @@ import TuckCore
 /// The dropdown: opening, placing and closing it.
 extension AppController {
     func toggleList() {
+        // The list is about to close by itself after a save. The shortcut then means "I want to use it".
+        if closesAfterSaving {
+            closesAfterSaving = false
+            return
+        }
         if listPanel?.isVisible == true { closeList() } else if !returnToOpenEditor() { openList() }
     }
 
@@ -15,9 +20,10 @@ extension AppController {
         return true
     }
 
-    /// `query`, `select` and `toast` are used when coming back from the editor. The place on screen is then kept.
-    func openList(query: String = "", select id: UUID? = nil, toast: String? = nil, keepPlace: Bool = false) {
+    /// `query` and `select` are used when coming back from the editor. The place on screen is then kept.
+    func openList(query: String = "", select id: UUID? = nil, keepPlace: Bool = false) {
         closeMessage()
+        endSaved()
         if !keepPlace {
             closeEditor()
             findPlace()
@@ -28,14 +34,40 @@ extension AppController {
                     model: dropdown, settings: settings, canPaste: outside.mayPaste,
                     turnOnPasting: { [weak self] in self?.openSettings(turnOnPasting: true) }, pointer: outside.pointer)
             }
-            panel.onKey = { [weak self] event in KeyPress(event).map { self?.dropdown.handle($0) ?? false } ?? false }
+            panel.onKey = { [weak self] event in
+                // The Enter that saved may still be held down. That is not using the list.
+                if !event.isARepeat { self?.closesAfterSaving = false }
+                return KeyPress(event).map { self?.dropdown.handle($0) ?? false } ?? false
+            }
             panel.onLoseFocus = { [weak self] in self?.closeList() }
             listPanel = panel
         }
-        dropdown.opened(pointer: outside.pointer(), query: query, select: id, toast: toast ?? library.loadProblem)
+        dropdown.opened(pointer: outside.pointer(), query: query, select: id, toast: library.loadProblem)
         let panel = listPanel as! CardPanel
         placeList(panel.contentSize)
         panel.makeKeyAndOrderFront(nil)
+    }
+
+    /// Marks the saved row for a moment. After ⌘⇧S or the menu the list then closes, unless it is being used.
+    func showSaved(_ id: UUID, thenClose: Bool) {
+        dropdown.savedID = id
+        closesAfterSaving = thenClose
+        savedTimer = Timer.scheduledTimer(withTimeInterval: 1.6, repeats: true) { [weak self] timer in
+            guard let self else { return timer.invalidate() }
+            self.dropdown.savedID = nil
+            if self.closesAfterSaving {
+                // Waits while the pointer is on the list.
+                if let frame = self.listPanel?.frame, frame.contains(self.outside.pointer()) { return }
+                return self.closeList()
+            }
+            timer.invalidate()
+        }
+    }
+    func endSaved() {
+        savedTimer?.invalidate()
+        savedTimer = nil
+        closesAfterSaving = false
+        dropdown.savedID = nil
     }
 
     func findPlace() {
@@ -63,6 +95,7 @@ extension AppController {
 
     func closeList() {
         guard let panel = listPanel, panel.isVisible else { return }
+        endSaved()
         panel.orderOut(nil)
         dropdown.closed()
     }

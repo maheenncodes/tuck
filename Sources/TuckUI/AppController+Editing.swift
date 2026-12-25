@@ -68,15 +68,10 @@ extension AppController {
         guard let editor, let id = editor.save(), let name = library.items.first(where: { $0.id == id })?.name else {
             return
         }
-        let place = editorPanel?.frame ?? anchor
         closeEditor()
-        if returnsToList {
-            openList(select: id, toast: "Saved \(name)", keepPlace: true)
-        } else {
-            show(
-                "Saved \(name). Press \(settings.openShortcut.label) to find it.",
-                near: CGRect(x: place.minX, y: place.maxY, width: 0, height: 0), for: 3)
-        }
+        openList(select: id, keepPlace: true)
+        showSaved(id, thenClose: !returnsToList)
+        announce("Saved \(name)", from: listPanel)
     }
     func cancelEditor() {
         let back = returnsToList

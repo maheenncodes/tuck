@@ -66,6 +66,10 @@ struct DropdownView: View {
                 VStack(spacing: 2) { ForEach(rows) { row($0, $0.id == selected) } }.padding(5)
             }
             .frame(height: height)
+            // The first time the list is drawn there is no change to react to.
+            .onAppear {
+                if let id = model.selected?.id { DispatchQueue.main.async { scroller.scrollTo(id) } }
+            }
             .onChange(of: model.revealRequests) {
                 if let id = model.selected?.id { DispatchQueue.main.async { scroller.scrollTo(id) } }
             }
@@ -96,17 +100,17 @@ struct DropdownView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("\(item.name), \(item.type.label)")
             .accessibilityAddTraits(on ? .isSelected : [])
-            if on {
+            if model.savedID == row.id {
+                Label("Saved", systemImage: "checkmark.circle.fill").labelStyle(.titleAndIcon).font(.small)
+                    .fixedSize().padding(.horizontal, 6)
+            } else if on {
                 IconButton(symbol: "pencil", label: "Edit", keys: "⌘E") { model.onEdit(item) }
                 IconButton(symbol: "trash", label: "Delete", keys: model.query.isEmpty ? "⌘⌫" : "") {
                     model.delete(item)
                 }
             }
-            Text(row.digit.map { "⌘\($0)" } ?? "").font(.small).monospacedDigit().foregroundStyle(
-                on ? Color.onSelection.opacity(0.85) : .secondary
-            )
-            .frame(width: 24, alignment: .trailing).padding(.trailing, 8).accessibilityHidden(row.digit == nil)
         }
+        .padding(.trailing, 6)
         .foregroundStyle(on ? Color.onSelection : .primary)
         .background(on ? Color.selection : .clear, in: RoundedRectangle(cornerRadius: 6))
         // Uses the pointer's place on the screen, so rows scrolling under a still pointer do not count as movement.

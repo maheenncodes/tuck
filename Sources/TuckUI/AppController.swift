@@ -36,6 +36,9 @@ public final class AppController: NSObject, NSApplicationDelegate, NSWindowDeleg
     /// The editor was opened from the list, so it goes back there.
     var returnsToList = false
     var messageTimer: Timer?
+    var savedTimer: Timer?
+    /// The list was opened only to show what was saved.
+    var closesAfterSaving = false
 
     public init(outside: Outside) {
         self.outside = outside

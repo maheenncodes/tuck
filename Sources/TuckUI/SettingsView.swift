@@ -69,10 +69,8 @@ struct SettingsView: View {
     private var pasteSetup: some View {
         VStack(alignment: .leading, spacing: 10) {
             if setup.step == .choose {
-                Text(
-                    "macOS asks for your permission next. In its message, click Open System Settings, then switch on Tuck. This window stays on screen."
-                )
-                .fixedSize(horizontal: false, vertical: true)
+                Text(setup.guide.next).fixedSize(horizontal: false, vertical: true)
+                Text(PasteGuide.why).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     Spacer()
                     Button("Cancel", action: cancelPasting)

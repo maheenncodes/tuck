@@ -12,7 +12,7 @@ A small Mac menu bar app for text you paste all the time: links, commands and pa
 - Keeps password contents in the macOS Keychain, on this Mac only. The list shows dots.
 - Makes no network calls, and does not watch your clipboard.
 
-Pasting in one step needs Accessibility permission, because macOS requires it before an app can press ⌘V for you. Without it, Tuck copies the string and you press ⌘V.
+Pasting in one step needs a macOS permission, because macOS requires it before an app can press ⌘V for you. It is called Accessibility up to macOS 26, Device Control and Data Access in 27.0 to 27.2, and System & App Protection Override from 27.3. Tuck shows the steps for your version. Those for macOS 27 have not been tried on a real Mac yet. Without it, Tuck copies the string and you press ⌘V.
 
 ## Install
 

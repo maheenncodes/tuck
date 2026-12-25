@@ -62,16 +62,11 @@ import Testing
         _ = m.handle(KeyPress(.enter, isRepeat: true))
         #expect(log.chosen.count == 1)
     }
-    @Test func numbersFollowTheVisibleRows() throws {
+    @Test func commandNumbersPasteNothing() throws {
         let lab = Lab()
-        let (m, log) = try make(lab, 11)
-        #expect(m.rows.map(\.digit) == [1, 2, 3, 4, 5, 6, 7, 8, 9, nil, nil])
-        press(m, .character("9"), cmd: true)
-        m.query = "saved 5"
-        press(m, .character("1"), cmd: true)
-        press(m, .character("2"), cmd: true)
-        #expect(log.chosen == ["Saved 8", "Saved 5"])
-        #expect(!m.handle(KeyPress(.character("1"))))
+        let (m, log) = try make(lab)
+        #expect(!m.handle(KeyPress(.character("1"), command: true)))
+        #expect(log.chosen.isEmpty)
     }
     @Test func aStillPointerDoesNotSelect() throws {
         let lab = Lab()

@@ -61,12 +61,17 @@ extension AppController {
             Placement.frame(size: size, anchor: spot, above: opensAbove, visible: visibleArea), display: true)
         panel.orderFrontRegardless()
         messagePanel = panel
-        NSAccessibility.post(
-            element: panel, notification: .announcementRequested,
-            userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        announce(text, from: panel)
         messageTimer = Timer.scheduledTimer(withTimeInterval: seconds, repeats: false) { [weak self] _ in
             self?.closeMessage()
         }
+    }
+    /// Tells VoiceOver users what sighted users can see.
+    func announce(_ text: String, from panel: NSPanel?) {
+        guard let panel else { return }
+        NSAccessibility.post(
+            element: panel, notification: .announcementRequested,
+            userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
     }
     func closeMessage() {
         messageTimer?.invalidate()

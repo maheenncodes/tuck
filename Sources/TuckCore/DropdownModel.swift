@@ -8,8 +8,6 @@ public struct Row: Identifiable, Equatable {
     public var id: UUID { item.id }
     /// What the list shows. Passwords are always dots.
     public var preview: String { item.type == .password ? Display.dots : Display.oneLine(item.body ?? "") }
-    /// 1 to 9 for the first nine rows, nil after that.
-    public var digit: Int? { index < 9 ? index + 1 : nil }
 }
 
 public struct KeyPress: Equatable {
@@ -49,6 +47,8 @@ public final class DropdownModel: ObservableObject {
     }
     @Published public private(set) var selectedID: UUID?
     @Published public private(set) var toast: Toast?
+    /// The string that was just saved, while its row says so.
+    @Published public var savedID: UUID?
     /// Goes up when the search field should take keyboard focus back.
     @Published public private(set) var focusRequests = 0
     /// Goes up when the highlighted row should be scrolled into view.
@@ -167,11 +167,6 @@ public final class DropdownModel: ObservableObject {
             return true
         case .character(let c):
             guard press.command, !press.shift, !press.option else { return false }
-            if let n = Int(c), (1...9).contains(n) {
-                let rows = rows
-                if n <= rows.count, !press.isRepeat { onChoose(rows[n - 1].item) }
-                return true
-            }
             if c == "e" {
                 if let item = selected?.item, !press.isRepeat { onEdit(item) }
                 return true
