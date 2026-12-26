@@ -67,6 +67,10 @@ Each part may use the ones below it, never the ones above. `UpkeepTests` checks 
 
 With one-step pasting off, `Paster` only copies. The row says "Copied" and the list closes.
 
+## The demo and the installer window
+
+`design` has what draws them. `design/demo/make.sh` makes `docs/demo.gif`, and `design/installer/make.sh` makes the files in `Resources/Installer`. `scripts/make-dmg.sh` puts those in the download.
+
 ## Rules of thumb
 
 - **Views draw, models decide.** A view has no rule in it that a test would want to check.
