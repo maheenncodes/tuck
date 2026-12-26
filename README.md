@@ -1,8 +1,30 @@
-# Tuck
+<p align="center">
+  <img src="docs/logo.png" width="128" height="128" alt="Tuck's icon: a note tucked into a pocket">
+</p>
 
-Keep the text you paste all the time in your Mac's menu bar: links, commands and anything else. Save it once, then paste it into any app in about two seconds.
+<h1 align="center">Tuck</h1>
 
-![Demo: instead of digging through notes for a command, Tuck saves it with ⌘⇧S and pastes it into Terminal with ⌘⇧V](pictures/demo.gif)
+<p align="center">
+  <b>A free, open source snippet manager for Mac.</b><br>
+  Save the commands, links and text you paste all the time, then paste them into any app.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-lightgrey?logo=apple" alt="macOS 14 or later">
+  <img src="https://img.shields.io/badge/Mac-Apple_silicon_%26_Intel-2456E8" alt="Apple silicon and Intel Macs">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-56D364" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="https://maheenncodes.github.io/tuck/">Website</a> ·
+  <a href="#how-to-use-it">How to use it</a> ·
+  <a href="#is-it-safe-for-passwords">Is it safe for passwords?</a>
+</p>
+
+<p><img src="docs/demo.gif" width="100%" alt="Demo: instead of digging through notes for a command, Tuck saves it with ⌘⇧S and pastes it into Terminal with ⌘⇧V"></p>
+
+Tuck lives in your menu bar. It is not a clipboard history app: it only keeps what you choose to save.
 
 ## How to use it
 

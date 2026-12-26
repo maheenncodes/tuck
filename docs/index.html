@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuck: free snippet manager for Mac</title>
+<meta name="description" content="A free, open source snippet manager for Mac. Save terminal commands, links and text in your menu bar, and paste them into any app with ⌘⇧V.">
+<link rel="canonical" href="https://maheenncodes.github.io/tuck/">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tuck: free snippet manager for Mac">
+<meta property="og:description" content="Tuck it once. Paste it anywhere. Save the commands, links and text you use every day.">
+<meta property="og:url" content="https://maheenncodes.github.io/tuck/">
+<meta property="og:image" content="https://maheenncodes.github.io/tuck/share.png">
+<meta property="og:image:alt" content="Tuck’s list of saved commands and links, next to the words Tuck it once. Paste it anywhere.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Tuck",
+  "description": "A free, open source snippet manager for Mac.",
+  "url": "https://maheenncodes.github.io/tuck/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<style>
+  :root { --blue: #2456e8; --ink: #16181d; --soft: #565b66; --line: #d9dde6; --tint: #e6edfc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  a { color: var(--blue); }
+  a:focus-visible, pre:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  header, main > section, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; padding-bottom: 20px; }
+  .name { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+  h1, h2 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  p { margin: 16px 0 0; max-width: 62ch; }
+  .soft { color: var(--soft); }
+  .hero { padding-top: 48px; }
+  .hero p { font-size: 21px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+  .button { background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 10px; }
+  .button:hover { background: #1b45c2; }
+  .demo { margin-top: 48px; }
+  .demo img { width: 100%; border-radius: 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; align-items: center; padding-top: 104px; }
+  .shot { background: var(--tint); border-radius: 16px; padding: 36px; }
+  .shot img { width: 360px; margin: 0 auto; }
+  kbd { font: 600 0.88em -apple-system, BlinkMacSystemFont, sans-serif; border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  ol { margin: 20px 0 0; padding-left: 24px; }
+  li { padding-left: 6px; margin-top: 12px; }
+  .install { padding-top: 104px; }
+  pre { margin: 10px 0 0; padding: 14px 18px; background: #16181d; color: #eef1f7; border-radius: 10px; overflow-x: auto; font: 15px/1.5 ui-monospace, Menlo, monospace; }
+  footer { margin-top: 104px; padding-top: 24px; padding-bottom: 40px; color: var(--soft); font-size: 16px; }
+  @media (max-width: 760px) {
+    .hero { padding-top: 24px; }
+    .pair { grid-template-columns: 1fr; padding-top: 72px; }
+    .install { padding-top: 72px; }
+    .shot { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="name"><img src="logo.png" width="36" height="36" alt="">Tuck</span>
+  <a href="https://github.com/maheenncodes/tuck">Code on GitHub</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>The Mac snippet manager for text you paste every day</h1>
+    <p>Save your terminal commands, links and replies in the menu bar once. Then paste them into any app, without digging through your notes.</p>
+    <div class="actions">
+      <a class="button" href="#install">Install Tuck</a>
+      <span class="soft">Free and open source, for macOS 14 or later</span>
+    </div>
+    <div class="demo">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="share.png" width="1200" height="630">
+        <img src="demo.gif" width="1920" height="1350" alt="Demo: a command is saved from a messy note with Command Shift S, then pasted into Terminal with Command Shift V.">
+      </picture>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Tuck it once. Paste it anywhere.</h2>
+      <ol>
+        <li>Copy some text and press <kbd>⌘⇧S</kbd> to save it with a name.</li>
+        <li>Press <kbd>⌘⇧V</kbd> in any app to open your list.</li>
+        <li>Type a few letters and press Enter.</li>
+      </ol>
+      <p class="soft">With one-step pasting on, Tuck pastes it for you. With it off, Tuck copies it and you press <kbd>⌘V</kbd>.</p>
+    </div>
+    <div class="shot"><img src="list.png" width="720" height="570" loading="lazy" alt="Tuck’s list with a server login command, a proxy command, a hidden password, a dashboard link and an email address."></div>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Only what you choose to save</h2>
+      <p>Tuck is not a clipboard history app. It doesn’t watch what you copy, and it has no accounts, no tracking and no network code. Everything stays on your Mac.</p>
+      <p>Test account passwords can be kept private. They show as dots, and Tuck can ask for Touch ID before using one. For your bank or email, use a password manager.</p>
+      <p><a href="https://github.com/maheenncodes/tuck#is-it-safe-for-passwords">How private items are protected</a></p>
+    </div>
+    <div class="shot"><img src="private.png" width="760" height="634" loading="lazy" alt="Adding a VPN password in Tuck, with its text shown as dots and Keep this private turned on."></div>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install it from Terminal</h2>
+    <p>Tuck is built on your own Mac, Apple silicon or Intel. The first time can take a few minutes.</p>
+    <ol>
+      <li>Get Apple’s command line tools, if you don’t have them.
+        <pre tabindex="0"><code>xcode-select --install</code></pre></li>
+      <li>Download Tuck.
+        <pre tabindex="0"><code>git clone https://github.com/maheenncodes/tuck.git ~/tuck</code></pre></li>
+      <li>Build it and put it in Applications.
+        <pre tabindex="0"><code>~/tuck/scripts/install.sh</code></pre></li>
+    </ol>
+    <p>Tuck opens when it’s done. Look for its icon in the menu bar.</p>
+  </section>
+</main>
+<footer>Tuck is open source under the <a href="https://github.com/maheenncodes/tuck/blob/main/LICENSE">MIT licence</a>.</footer>
+</body>
+</html>
