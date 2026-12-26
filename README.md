@@ -85,8 +85,8 @@ You need macOS 14 or later, on an Apple silicon or Intel Mac.
 
 1. Download [Tuck.dmg](https://github.com/maheenncodes/tuck/releases/latest/download/Tuck.dmg) and open it.
 2. Drag Tuck to Applications.
-3. Open Tuck from Applications. macOS blocks it the first time, so close the message.
-4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+3. Open Tuck from Applications. The first time, macOS says it could not verify Tuck. Click **Done**, not **Move to Bin** (or **Move to Trash**).
+4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. The button is there for about an hour. If it is gone, open Tuck again.
 
 macOS shows this warning because Tuck is not registered with Apple, which costs $99 a year. If you would rather not skip it, build Tuck yourself instead.
 
