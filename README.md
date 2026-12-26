@@ -16,7 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="#install"><b>Install</b></a> ·
+  <a href="https://github.com/maheenncodes/tuck/releases/latest/download/Tuck.dmg"><b>Download for Mac</b></a> ·
+  <a href="#install">Install</a> ·
   <a href="https://maheenncodes.github.io/tuck/">Website</a> ·
   <a href="#how-to-use-it">How to use it</a> ·
   <a href="#is-it-safe-for-passwords">Is it safe for passwords?</a>
@@ -78,7 +79,20 @@ What to know:
 
 ## Install
 
-You need macOS 14 or later, on an Apple silicon or Intel Mac. Run these in Terminal, in order.
+You need macOS 14 or later, on an Apple silicon or Intel Mac.
+
+### Download it
+
+1. Download [Tuck.dmg](https://github.com/maheenncodes/tuck/releases/latest/download/Tuck.dmg) and open it.
+2. Drag Tuck to Applications.
+3. Open Tuck from Applications. macOS blocks it the first time, so close the message.
+4. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+macOS shows this warning because Tuck is not registered with Apple, which costs $99 a year. If you would rather not skip it, build Tuck yourself instead.
+
+### Or build it yourself
+
+Run these in Terminal, in order.
 
 1. Install Apple's command line tools, if you don't have them. You don't need Xcode.
 
@@ -98,9 +112,13 @@ You need macOS 14 or later, on an Apple silicon or Intel Mac. Run these in Termi
    ~/tuck/scripts/install.sh
    ```
 
-Tuck opens when this finishes. Look for its icon in the menu bar, near the Wi-Fi icon.
+Tuck opens when this finishes.
+
+Either way, look for its icon in the menu bar, near the Wi-Fi icon.
 
 ### Update
+
+If you downloaded Tuck, quit it and follow the download steps again. If you built it, run this:
 
 ```bash
 cd ~/tuck && git pull && ./scripts/install.sh

@@ -39,6 +39,7 @@
   h1, h2 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
   h1 { font-size: clamp(38px, 6.4vw, 64px); }
   h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 22px; line-height: 1.25; margin: 48px 0 0; }
   p { margin: 16px 0 0; max-width: 62ch; }
   .soft { color: var(--soft); }
   .hero { padding-top: 48px; }
@@ -75,7 +76,8 @@
     <h1>The Mac snippet manager for text you paste every day</h1>
     <p>Save your terminal commands, links and replies in the menu bar once. Then paste them into any app, without digging through your notes.</p>
     <div class="actions">
-      <a class="button" href="#install">Install Tuck</a>
+      <a class="button" href="https://github.com/maheenncodes/tuck/releases/latest/download/Tuck.dmg">Download for Mac</a>
+      <a href="#install">How to install it</a>
       <span class="soft">Free and open source, for macOS 14 or later</span>
     </div>
     <div class="demo">
@@ -110,8 +112,16 @@
   </section>
 
   <section class="install" id="install">
-    <h2>Install it from Terminal</h2>
-    <p>Tuck is built on your own Mac, Apple silicon or Intel. The first time can take a few minutes.</p>
+    <h2>Install Tuck</h2>
+    <p>It works on Apple silicon and Intel Macs.</p>
+    <ol>
+      <li><a href="https://github.com/maheenncodes/tuck/releases/latest/download/Tuck.dmg">Download Tuck.dmg</a>, open it and drag Tuck to Applications.</li>
+      <li>Open Tuck. macOS blocks it the first time, so close the message.</li>
+      <li>Go to System Settings → Privacy &amp; Security, scroll down and click <b>Open Anyway</b>.</li>
+    </ol>
+    <p class="soft">macOS shows this warning because Tuck is not registered with Apple, which costs $99 a year. If you would rather not skip it, build Tuck yourself.</p>
+    <h3>Or build it yourself in Terminal</h3>
+    <p>The first time can take a few minutes.</p>
     <ol>
       <li>Get Apple’s command line tools, if you don’t have them.
         <pre tabindex="0"><code>xcode-select --install</code></pre></li>
@@ -120,7 +130,7 @@
       <li>Build it and put it in Applications.
         <pre tabindex="0"><code>~/tuck/scripts/install.sh</code></pre></li>
     </ol>
-    <p>Tuck opens when it’s done. Look for its icon in the menu bar.</p>
+    <p>Either way, look for Tuck’s icon in the menu bar.</p>
   </section>
 </main>
 <footer>Tuck is open source under the <a href="https://github.com/maheenncodes/tuck/blob/main/LICENSE">MIT licence</a>.</footer>

@@ -17,7 +17,7 @@ lipo -create .build/{arm64,x86_64}/release/Tuck -output "$app/Contents/MacOS/Tuc
 mkdir -p "$app/Contents/Resources"
 cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp Resources/Info.plist "$app/Contents/Info.plist"
-# Ad-hoc signature: enough for this Mac, not for sharing.
+# Ad-hoc signature: enough for this Mac. On other Macs, macOS warns before opening a downloaded copy.
 codesign --force --sign - --identifier io.github.maheenncodes.tuck "$app"
 codesign --verify --strict "$app"
 echo "Built: $PWD/$app"
