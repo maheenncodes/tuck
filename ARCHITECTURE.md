@@ -55,7 +55,7 @@ Each part may use the ones below it, never the ones above. `UpkeepTests` checks 
 | `Pasting` | What happens after choosing an item, and the message when something went wrong |
 | `Settings` | Settings, the welcome screen and turning on one-step pasting |
 | `Shared` | Panels, colours, the logo and `StartingPoint` |
-| `Pictures` | The made-up data for drawing every screen |
+| `Pictures` | The made-up data for drawing every screen, with `swift run Pictures` |
 
 ## How a paste travels
 

@@ -17,5 +17,5 @@ What Tuck does, written as [Gherkin](https://cucumber.io/docs/gherkin/reference/
 ## How it is checked
 
 - A scenario with no tag has an automated test with the same name. `UpkeepTests` fails if one is missing.
-- `@picture` scenarios are checked by looking at the images in `pictures/`.
+- `@picture` scenarios are checked by looking at the screens. `swift run Pictures` draws them all into `pictures/`, which is not kept in Git.
 - `@manual` scenarios need the real app on a real Mac, so a person tries them before a release.
